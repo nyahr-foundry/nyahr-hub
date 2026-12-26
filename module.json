@@ -1,0 +1,113 @@
+{
+  "id": "nyahr-hub",
+  "title": "NYAHR Module Hub",
+  "description": "System-agnostic Foundry VTT v13/v14 module hub and governance center for the NYAHR ecosystem. Features a 3-tier zero-hardcoding discovery engine, unified command deck, optional reversible sidebar control consolidation, cross-module aggregated settings search, one-click quality presets, campaign profile import/export with diff preview, parallel health diagnostics, and an asynchronous online catalog update radar.",
+  "version": "1.0.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "NYAHR Foundry Team",
+      "url": "https://github.com/nyahr-foundry"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/nyahr-hub.css"
+  ],
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "name": "简体中文",
+      "path": "lang/zh-CN.json"
+    },
+    {
+      "lang": "zh-Hans",
+      "name": "简体中文",
+      "path": "lang/zh-Hans.json"
+    },
+    {
+      "lang": "cn",
+      "name": "简体中文",
+      "path": "lang/cn.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "flags": {
+    "nyahrHub": {
+      "category": "ui-hud",
+      "shortName": "NYAHR Hub",
+      "shortNameKey": "NYAHR_HUB.ShortTitle",
+      "enShortName": "NYAHR Hub",
+      "icon": "fa-solid fa-cubes-stacked",
+      "accent": "#38bdf8",
+      "edition": "public",
+      "actions": [
+        {
+          "id": "open-deck",
+          "label": "Open Command Deck",
+          "enLabel": "Open Command Deck",
+          "labelKey": "NYAHR_HUB.Deck.Actions.OpenDeck",
+          "apiMethod": "open",
+          "args": [
+            "deck"
+          ],
+          "gmOnly": false
+        },
+        {
+          "id": "open-settings",
+          "label": "Settings Center",
+          "enLabel": "Settings Center",
+          "labelKey": "NYAHR_HUB.Deck.Actions.OpenSettings",
+          "apiMethod": "open",
+          "args": [
+            "settings"
+          ],
+          "gmOnly": false
+        },
+        {
+          "id": "open-health",
+          "label": "Health Audit",
+          "enLabel": "Health Audit",
+          "labelKey": "NYAHR_HUB.Deck.Actions.OpenHealth",
+          "apiMethod": "open",
+          "args": [
+            "health"
+          ],
+          "gmOnly": false
+        },
+        {
+          "id": "open-catalog",
+          "label": "Catalog & Updates",
+          "enLabel": "Catalog & Updates",
+          "labelKey": "NYAHR_HUB.Deck.Actions.OpenCatalog",
+          "apiMethod": "open",
+          "args": [
+            "catalog"
+          ],
+          "gmOnly": false
+        }
+      ],
+      "qualitySettings": [],
+      "sceneControlToolNames": [
+        "nyahr-hub-open"
+      ]
+    }
+  },
+  "url": "https://github.com/nyahr-foundry/nyahr-hub",
+  "manifest": "https://github.com/nyahr-foundry/nyahr-hub/releases/latest/download/module.json",
+  "download": "https://github.com/nyahr-foundry/nyahr-hub/releases/download/v1.0.1/module.zip",
+  "bugs": "https://github.com/nyahr-foundry/nyahr-hub/issues",
+  "readme": "https://github.com/nyahr-foundry/nyahr-hub#readme",
+  "license": "https://github.com/nyahr-foundry/nyahr-hub/blob/main/LICENSE",
+  "changelog": "https://github.com/nyahr-foundry/nyahr-hub/releases"
+}

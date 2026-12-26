@@ -1,0 +1,3404 @@
+/* ==========================================================================
+ * NYAHR Module Hub (nyahr-hub) — Unified Tactical Command Deck Stylesheet
+ *
+ * Theme Contract:
+ *   Inherits all 30 canonical --nyahr-theme-* CSS custom properties when
+ *   nyahr-tactical-ui is active (6 tactical dark presets: arkenstar, tactical-olive,
+ *   crimson-ops, cyber-netrunner, bastion-abyss, arcane-astral + Light Theme
+ *   light mode), and falls back to crisp standalone dark tactical gunmetal
+ *   tokens when installed independently.
+ * ========================================================================== */
+
+.nyahr-hub-app,
+.nyahr-hub-shell,
+.nyahr-hub-popover,
+.nyahr-hub-modal-backdrop,
+.nyahr-hub-sidebar-launch,
+.nyahr-hub-sidebar-btn,
+.nyahr-hub-settings-launch-btn {
+  --nhub-bg-void: var(--nyahr-theme-bg-void, #070b12);
+  --nhub-bg-deep: var(--nyahr-theme-bg-deep, #0b111c);
+  --nhub-bg-chassis: var(--nyahr-theme-bg-chassis, #0f1726);
+  --nhub-bg-panel: var(--nyahr-theme-bg-panel, #131e30);
+  --nhub-bg-elevated: var(--nyahr-theme-bg-elevated, #1a273d);
+  --nhub-bg-hover: var(--nyahr-theme-bg-hover, #21314d);
+  --nhub-bg-input: var(--nyahr-theme-bg-input, #090e17);
+  --nhub-bg-glass: var(--nyahr-theme-bg-glass, rgba(10, 15, 25, 0.94));
+
+  --nhub-border-subtle: var(--nyahr-theme-border-subtle, rgba(148, 163, 184, 0.12));
+  --nhub-border: var(--nyahr-theme-border, rgba(148, 163, 184, 0.22));
+  --nhub-border-strong: var(--nyahr-theme-border-strong, rgba(148, 163, 184, 0.38));
+
+  --nhub-ink-bright: var(--nyahr-theme-ink-bright, #f1f5f9);
+  --nhub-ink: var(--nyahr-theme-ink, #cbd5e1);
+  --nhub-ink-secondary: var(--nyahr-theme-ink-secondary, #94a3b8);
+  --nhub-ink-muted: var(--nyahr-theme-ink-muted, #64748b);
+
+  --nhub-accent: var(--nyahr-theme-accent, #38bdf8);
+  --nhub-accent-bright: var(--nyahr-theme-accent-bright, #7dd3fc);
+  --nhub-accent-dim: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.14));
+  --nhub-accent-border: var(--nyahr-theme-accent-border, rgba(56, 189, 248, 0.48));
+  --nhub-accent-glow: var(--nyahr-theme-accent-glow, rgba(56, 189, 248, 0.26));
+
+  --nhub-brass: var(--nyahr-theme-brass, #e0a43b);
+  --nhub-brass-bright: var(--nyahr-theme-brass-bright, #f2c56b);
+  --nhub-brass-dim: var(--nyahr-theme-brass-dim, rgba(224, 164, 59, 0.15));
+  --nhub-brass-border: var(--nyahr-theme-brass-border, rgba(224, 164, 59, 0.46));
+
+  --nhub-emerald: var(--nyahr-theme-emerald, #22c55e);
+  --nhub-emerald-dim: color-mix(in srgb, var(--nhub-emerald) 15%, transparent);
+  --nhub-emerald-border: color-mix(in srgb, var(--nhub-emerald) 44%, transparent);
+
+  --nhub-crimson: var(--nyahr-theme-crimson, #ef4444);
+  --nhub-crimson-dim: color-mix(in srgb, var(--nhub-crimson) 16%, transparent);
+  --nhub-crimson-border: color-mix(in srgb, var(--nhub-crimson) 48%, transparent);
+
+  --nhub-violet: var(--nyahr-theme-violet, #a855f7);
+  --nhub-violet-dim: color-mix(in srgb, var(--nhub-violet) 15%, transparent);
+  --nhub-violet-border: color-mix(in srgb, var(--nhub-violet) 44%, transparent);
+
+  --nhub-muted-dim: color-mix(in srgb, var(--nhub-ink-muted) 16%, transparent);
+  --nhub-muted-border: color-mix(in srgb, var(--nhub-ink-muted) 36%, transparent);
+  --nhub-surface-hover-soft: color-mix(in srgb, var(--nhub-bg-hover) 55%, transparent);
+  --nhub-backdrop-scrim: color-mix(in srgb, var(--nhub-bg-void) 82%, transparent);
+  --nhub-on-solid: var(--nhub-bg-void);
+  --nhub-on-danger: var(--nhub-ink-bright);
+
+  --nhub-font-ui: var(--nyahr-theme-font-ui, "Bahnschrift", "DIN Alternate", "Inter", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif);
+  --nhub-font-body: var(--nyahr-theme-font-body, "Inter", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif);
+  --nhub-font-mono: var(--nyahr-theme-font-mono, "JetBrains Mono", "Cascadia Mono", "Consolas", monospace);
+
+  --nhub-radius-xs: 3px;
+  --nhub-radius-sm: 5px;
+  --nhub-radius-md: 8px;
+  --nhub-shadow-card: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --nhub-shadow-float: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+/* ---- Foundry v14 ApplicationV2 Window Shell ---- */
+.application.nyahr-hub-app,
+.nyahr-hub-app.application {
+  background: var(--nhub-bg-chassis);
+  border: 1px solid var(--nhub-border-strong);
+  border-radius: var(--nhub-radius-md);
+  color: var(--nhub-ink);
+  color-scheme: dark;
+  box-shadow: var(--nhub-shadow-float);
+  font-family: var(--nhub-font-body);
+  overflow: hidden;
+}
+
+.application.nyahr-hub-app > .window-header {
+  background: linear-gradient(90deg, var(--nhub-bg-void) 0%, var(--nhub-bg-deep) 60%, var(--nhub-bg-panel) 100%);
+  border-bottom: 1px solid var(--nhub-border);
+  color: var(--nhub-ink-bright);
+  padding: 6px 12px;
+  min-height: 36px;
+}
+
+.application.nyahr-hub-app > .window-header .window-title {
+  font-family: var(--nhub-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--nhub-ink-bright);
+}
+
+.application.nyahr-hub-app > .window-header .header-control,
+.application.nyahr-hub-app > .window-header button.header-control {
+  color: var(--nhub-ink-secondary);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.application.nyahr-hub-app > .window-header .header-control:hover,
+.application.nyahr-hub-app > .window-header button.header-control:hover {
+  color: var(--nhub-accent-bright);
+  background: transparent;
+}
+
+.application.nyahr-hub-app > .window-content {
+  padding: 0;
+  margin: 0;
+  background: var(--nhub-bg-chassis);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ---- Core Hub Shell Layout ---- */
+.nyahr-hub-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse at top right, var(--nhub-accent-dim), transparent 48%),
+    var(--nhub-bg-chassis);
+  color: var(--nhub-ink);
+  font-family: var(--nhub-font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.nyahr-hub-shell *,
+.nyahr-hub-popover *,
+.nyahr-hub-modal-backdrop * {
+  box-sizing: border-box;
+}
+
+/* ---- Inline SVG & FontAwesome Icon Alignment ---- */
+.nhub-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.12em;
+}
+
+.nhub-icon > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nhub-fa-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1em;
+  font-size: 0.95em;
+}
+
+/* ---- Header & Navigation Bar ---- */
+.nhub-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, var(--nhub-bg-deep) 0%, var(--nhub-bg-chassis) 100%);
+  border-bottom: 1px solid var(--nhub-border);
+  flex-shrink: 0;
+}
+
+.nhub-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.nhub-brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--nhub-radius-sm);
+  background: linear-gradient(135deg, var(--nhub-accent-dim), var(--nhub-bg-elevated));
+  border: 1px solid var(--nhub-accent-border);
+  color: var(--nhub-accent-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 0 14px var(--nhub-accent-dim);
+  flex-shrink: 0;
+}
+
+.nhub-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.nhub-brand-title {
+  font-family: var(--nhub-font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--nhub-ink-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nhub-brand-sub {
+  font-size: 11px;
+  color: var(--nhub-ink-muted);
+  font-family: var(--nhub-font-mono);
+}
+
+.nhub-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nhub-kpi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  font-size: 11.5px;
+  color: var(--nhub-ink);
+  white-space: nowrap;
+}
+
+.nhub-kpi-pill strong {
+  font-family: var(--nhub-font-mono);
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-kpi-pill--accent {
+  border-color: var(--nhub-accent-border);
+  background: var(--nhub-accent-dim);
+  color: var(--nhub-accent-bright);
+}
+
+.nhub-kpi-pill--emerald {
+  border-color: var(--nhub-emerald-border);
+  background: var(--nhub-emerald-dim);
+  color: var(--nhub-emerald);
+}
+
+.nhub-kpi-pill--brass {
+  border-color: var(--nhub-brass-border);
+  background: var(--nhub-brass-dim);
+  color: var(--nhub-brass-bright);
+}
+
+.nhub-kpi-pill--crimson {
+  border-color: var(--nhub-crimson-border);
+  background: var(--nhub-crimson-dim);
+  color: var(--nhub-crimson);
+}
+
+.nhub-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 16px;
+  background: var(--nhub-bg-deep);
+  border-bottom: 1px solid var(--nhub-border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.nhub-tab-btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--nhub-ink-secondary);
+  font-family: var(--nhub-font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.nhub-tab-btn:hover {
+  color: var(--nhub-ink-bright);
+  background: var(--nhub-surface-hover-soft);
+}
+
+.nhub-tab-btn.is-active {
+  color: var(--nhub-accent-bright);
+  border-bottom-color: var(--nhub-accent);
+  background: linear-gradient(180deg, transparent 0%, var(--nhub-accent-dim) 100%);
+}
+
+.nhub-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-family: var(--nhub-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  background: var(--nhub-bg-elevated);
+  border: 1px solid var(--nhub-border);
+  color: var(--nhub-ink);
+}
+
+.nhub-tab-badge--warn {
+  background: var(--nhub-brass-dim);
+  border-color: var(--nhub-brass-border);
+  color: var(--nhub-brass-bright);
+}
+
+.nhub-tab-badge--danger {
+  background: var(--nhub-crimson-dim);
+  border-color: var(--nhub-crimson-border);
+  color: var(--nhub-crimson);
+}
+
+/* ---- Main Scrollable Tab Body ---- */
+.nhub-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nhub-body--split {
+  overflow: hidden;
+  padding: 12px 16px 14px;
+}
+
+/* ---- Shared Controls: Buttons, Inputs, Badges, Toggles ---- */
+.nhub-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--nhub-radius-sm);
+  border: 1px solid var(--nhub-border-strong);
+  background: var(--nhub-bg-elevated);
+  color: var(--nhub-ink-bright);
+  font-family: var(--nhub-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.nhub-btn:hover:not(:disabled) {
+  background: var(--nhub-bg-hover);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.nhub-btn--sm {
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+
+.nhub-btn--xs {
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+.nhub-btn--primary {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-accent-bright);
+}
+
+.nhub-btn--primary:hover:not(:disabled) {
+  background: var(--nhub-accent);
+  border-color: var(--nhub-accent-bright);
+  color: var(--nhub-on-solid);
+}
+
+.nhub-btn--brass {
+  background: var(--nhub-brass-dim);
+  border-color: var(--nhub-brass-border);
+  color: var(--nhub-brass-bright);
+}
+
+.nhub-btn--brass:hover:not(:disabled) {
+  background: var(--nhub-brass);
+  border-color: var(--nhub-brass-bright);
+  color: var(--nhub-on-solid);
+}
+
+.nhub-btn--emerald {
+  background: var(--nhub-emerald-dim);
+  border-color: var(--nhub-emerald-border);
+  color: var(--nhub-emerald);
+}
+
+.nhub-btn--emerald:hover:not(:disabled) {
+  background: var(--nhub-emerald);
+  border-color: var(--nhub-emerald);
+  color: var(--nhub-on-solid);
+}
+
+.nhub-btn--danger {
+  background: var(--nhub-crimson-dim);
+  border-color: var(--nhub-crimson-border);
+  color: var(--nhub-crimson);
+}
+
+.nhub-btn--danger:hover:not(:disabled) {
+  background: var(--nhub-crimson);
+  border-color: var(--nhub-crimson);
+  color: var(--nhub-on-danger);
+}
+
+.nhub-btn--ghost {
+  background: transparent;
+  border-color: var(--nhub-border-subtle);
+  color: var(--nhub-ink-secondary);
+}
+
+.nhub-btn--ghost:hover:not(:disabled) {
+  background: var(--nhub-bg-elevated);
+  border-color: var(--nhub-border-strong);
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-input,
+.nhub-select,
+.nhub-textarea {
+  background: var(--nhub-bg-input);
+  border: 1px solid var(--nhub-border-strong);
+  border-radius: var(--nhub-radius-sm);
+  color: var(--nhub-ink-bright);
+  font-family: var(--nhub-font-body);
+  font-size: 12.5px;
+  padding: 6px 10px;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.nhub-input:focus,
+.nhub-select:focus,
+.nhub-textarea:focus {
+  border-color: var(--nhub-accent);
+  box-shadow: 0 0 0 2px var(--nhub-accent-dim);
+}
+
+.nhub-input::placeholder,
+.nhub-textarea::placeholder {
+  color: var(--nhub-ink-muted);
+}
+
+.nhub-select option,
+.nhub-select optgroup {
+  background: var(--nhub-bg-panel);
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--nhub-font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.nhub-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.nhub-search-wrap > .nhub-search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--nhub-ink-muted);
+  pointer-events: none;
+  font-size: 12px;
+}
+
+.nhub-search-wrap > .nhub-input {
+  width: 100%;
+  padding-left: 30px;
+  padding-right: 28px;
+}
+
+.nhub-search-clear {
+  position: absolute;
+  right: 6px;
+  background: transparent;
+  border: none;
+  color: var(--nhub-ink-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nhub-search-clear:hover {
+  color: var(--nhub-ink-bright);
+}
+
+/* Badges */
+.nhub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--nhub-radius-xs);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--nhub-border);
+  background: var(--nhub-bg-elevated);
+  color: var(--nhub-ink);
+  white-space: nowrap;
+}
+
+.nhub-badge--mono {
+  font-family: var(--nhub-font-mono);
+}
+
+.nhub-badge--active,
+.nhub-badge--ok {
+  background: var(--nhub-emerald-dim);
+  border-color: var(--nhub-emerald-border);
+  color: var(--nhub-emerald);
+}
+
+.nhub-badge--inactive,
+.nhub-badge--muted {
+  background: var(--nhub-muted-dim);
+  border-color: var(--nhub-muted-border);
+  color: var(--nhub-ink-secondary);
+}
+
+.nhub-badge--warn,
+.nhub-badge--brass {
+  background: var(--nhub-brass-dim);
+  border-color: var(--nhub-brass-border);
+  color: var(--nhub-brass-bright);
+}
+
+.nhub-badge--error,
+.nhub-badge--danger {
+  background: var(--nhub-crimson-dim);
+  border-color: var(--nhub-crimson-border);
+  color: var(--nhub-crimson);
+}
+
+.nhub-badge--accent,
+.nhub-badge--info {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-accent-bright);
+}
+
+.nhub-badge--violet {
+  background: var(--nhub-violet-dim);
+  border-color: var(--nhub-violet-border);
+  color: var(--nhub-violet);
+}
+
+/* Switch Toggle */
+.nhub-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  color: var(--nhub-ink);
+}
+
+.nhub-switch input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.nhub-switch-track {
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--nhub-bg-input);
+  border: 1px solid var(--nhub-border-strong);
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.nhub-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nhub-ink-secondary);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.nhub-switch input:checked + .nhub-switch-track {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent);
+}
+
+.nhub-switch input:checked + .nhub-switch-track::after {
+  transform: translateX(16px);
+  background: var(--nhub-accent-bright);
+}
+
+/* ---- Toolbar & Filter Rows ---- */
+.nhub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+}
+
+.nhub-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nhub-chip-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nhub-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--nhub-border);
+  background: var(--nhub-bg-panel);
+  color: var(--nhub-ink-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.nhub-chip:hover {
+  border-color: var(--nhub-border-strong);
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-chip.is-active {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-accent-bright);
+}
+
+.nhub-chip-count {
+  font-family: var(--nhub-font-mono);
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+/* Inline Add Custom Module Form */
+.nhub-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--nhub-bg-elevated);
+  border: 1px solid var(--nhub-accent-border);
+  border-radius: var(--nhub-radius-md);
+}
+
+.nhub-inline-form .nhub-input {
+  flex: 1 1 220px;
+}
+
+/* ---- Tab 1: Command Deck Grouped Cards ---- */
+.nhub-group-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nhub-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--nhub-border-subtle);
+}
+
+.nhub-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--nhub-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--nhub-cat-accent, var(--nhub-accent));
+  flex-shrink: 0;
+}
+
+.nhub-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 10px;
+}
+
+.nhub-mod-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px 10px 14px;
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-left: 3px solid var(--nhub-card-accent, var(--nhub-accent));
+  border-radius: var(--nhub-radius-md);
+  box-shadow: var(--nhub-shadow-card);
+  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.nhub-mod-card:hover {
+  border-color: var(--nhub-border-strong);
+  border-left-color: var(--nhub-card-accent, var(--nhub-accent));
+  background: var(--nhub-bg-elevated);
+}
+
+.nhub-mod-card.is-inactive {
+  opacity: 0.72;
+}
+
+.nhub-mod-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nhub-mod-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nhub-mod-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--nhub-radius-sm);
+  background: var(--nhub-bg-deep);
+  border: 1px solid var(--nhub-border);
+  color: var(--nhub-card-accent, var(--nhub-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.nhub-mod-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nhub-mod-shortname {
+  font-family: var(--nhub-font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nhub-mod-fulltitle {
+  font-size: 11px;
+  color: var(--nhub-ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nhub-mod-id-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--nhub-font-mono);
+  font-size: 10.5px;
+  color: var(--nhub-ink-muted);
+}
+
+.nhub-mod-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.nhub-mod-dep-warn {
+  font-size: 11px;
+  color: var(--nhub-crimson);
+  background: var(--nhub-crimson-dim);
+  border: 1px solid var(--nhub-crimson-border);
+  border-radius: var(--nhub-radius-xs);
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nhub-mod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--nhub-border-subtle);
+}
+
+.nhub-mod-actions-spacer {
+  flex: 1 1 auto;
+}
+
+/* ---- Tab 2: Aggregated Settings & Quality Presets ---- */
+.nhub-preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  flex-shrink: 0;
+}
+
+.nhub-preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nhub-preset-label {
+  font-family: var(--nhub-font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nhub-ink-secondary);
+  margin-right: 4px;
+}
+
+.nhub-preset-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--nhub-radius-sm);
+  border: 1px solid var(--nhub-border);
+  background: var(--nhub-bg-deep);
+  color: var(--nhub-ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.nhub-preset-btn:hover {
+  border-color: var(--nhub-border-strong);
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-preset-btn.is-active[data-preset="ultra"] {
+  background: var(--nhub-violet-dim);
+  border-color: var(--nhub-violet-border);
+  color: var(--nhub-violet);
+}
+
+.nhub-preset-btn.is-active[data-preset="balanced"] {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-accent-bright);
+}
+
+.nhub-preset-btn.is-active[data-preset="eco"] {
+  background: var(--nhub-emerald-dim);
+  border-color: var(--nhub-emerald-border);
+  color: var(--nhub-emerald);
+}
+
+.nhub-settings-layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 780px) {
+  .nhub-settings-layout {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+}
+
+.nhub-settings-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--nhub-bg-deep);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  padding: 8px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.nhub-settings-nav-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  border-radius: var(--nhub-radius-sm);
+  padding: 7px 9px;
+  color: var(--nhub-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.nhub-settings-nav-item:hover {
+  background: var(--nhub-bg-panel);
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-settings-nav-item.is-active {
+  background: var(--nhub-bg-elevated);
+  border-color: var(--nhub-border);
+  border-left-color: var(--nhub-accent);
+  color: var(--nhub-accent-bright);
+  font-weight: 600;
+}
+
+.nhub-settings-nav-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nhub-settings-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  padding: 12px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.nhub-settings-main-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--nhub-border-subtle);
+}
+
+.nhub-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nhub-setting-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, 260px);
+  gap: 12px;
+  align-items: center;
+  padding: 9px 11px;
+  background: var(--nhub-bg-deep);
+  border: 1px solid var(--nhub-border-subtle);
+  border-radius: var(--nhub-radius-sm);
+}
+
+.nhub-setting-row:hover {
+  border-color: var(--nhub-border);
+}
+
+@media (max-width: 640px) {
+  .nhub-setting-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nhub-setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nhub-setting-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.nhub-setting-name {
+  font-weight: 600;
+  color: var(--nhub-ink-bright);
+  font-size: 12.5px;
+}
+
+.nhub-setting-hint {
+  font-size: 11.5px;
+  color: var(--nhub-ink-secondary);
+}
+
+.nhub-setting-key {
+  font-family: var(--nhub-font-mono);
+  font-size: 10.5px;
+  color: var(--nhub-ink-muted);
+}
+
+.nhub-setting-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nhub-setting-control .nhub-input,
+.nhub-setting-control .nhub-select {
+  width: 100%;
+}
+
+.nhub-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.nhub-range-wrap input[type="range"] {
+  flex: 1 1 auto;
+  accent-color: var(--nhub-accent);
+}
+
+.nhub-range-val {
+  min-width: 44px;
+  text-align: right;
+  font-family: var(--nhub-font-mono);
+  font-size: 11.5px;
+  color: var(--nhub-accent-bright);
+}
+
+/* ---- Tab 3: Health Audit & MCP Diagnostics ---- */
+.nhub-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+}
+
+.nhub-stat-box {
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nhub-stat-label {
+  font-size: 11px;
+  color: var(--nhub-ink-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nhub-stat-value {
+  font-family: var(--nhub-font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-stat-value--ok { color: var(--nhub-emerald); }
+.nhub-stat-value--warn { color: var(--nhub-brass-bright); }
+.nhub-stat-value--error { color: var(--nhub-crimson); }
+.nhub-stat-value--accent { color: var(--nhub-accent-bright); }
+
+.nhub-panel {
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nhub-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nhub-panel-title {
+  font-family: var(--nhub-font-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nhub-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--nhub-border-subtle);
+  border-radius: var(--nhub-radius-sm);
+}
+
+.nhub-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.nhub-table th {
+  text-align: left;
+  padding: 8px 10px;
+  background: var(--nhub-bg-deep);
+  color: var(--nhub-ink-secondary);
+  font-family: var(--nhub-font-ui);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--nhub-border);
+  white-space: nowrap;
+}
+
+.nhub-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--nhub-border-subtle);
+  color: var(--nhub-ink);
+  vertical-align: middle;
+}
+
+.nhub-table tr:last-child td {
+  border-bottom: none;
+}
+
+.nhub-table tbody tr:hover td {
+  background: var(--nhub-surface-hover-soft);
+}
+
+.nhub-mono {
+  font-family: var(--nhub-font-mono);
+  font-size: 11.5px;
+}
+
+.nhub-conflict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nhub-conflict-card {
+  padding: 10px 12px;
+  border-radius: var(--nhub-radius-sm);
+  background: var(--nhub-bg-deep);
+  border: 1px solid var(--nhub-border);
+  border-left: 3px solid var(--nhub-accent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nhub-conflict-card--error {
+  border-left-color: var(--nhub-crimson);
+  background: linear-gradient(90deg, var(--nhub-crimson-dim), var(--nhub-bg-deep) 45%);
+}
+
+.nhub-conflict-card--warning {
+  border-left-color: var(--nhub-brass);
+  background: linear-gradient(90deg, var(--nhub-brass-dim), var(--nhub-bg-deep) 45%);
+}
+
+.nhub-conflict-card--info {
+  border-left-color: var(--nhub-accent);
+  background: linear-gradient(90deg, var(--nhub-accent-dim), var(--nhub-bg-deep) 45%);
+}
+
+.nhub-conflict-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.nhub-conflict-title {
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+  font-size: 12.5px;
+}
+
+.nhub-conflict-rec {
+  font-size: 12px;
+  color: var(--nhub-ink-secondary);
+  padding-top: 3px;
+  border-top: 1px dashed var(--nhub-border-subtle);
+}
+
+.nhub-md-preview {
+  background: var(--nhub-bg-void);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-sm);
+  padding: 10px 12px;
+  font-family: var(--nhub-font-mono);
+  font-size: 11.5px;
+  color: var(--nhub-ink);
+  white-space: pre-wrap;
+  max-height: 280px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+/* ---- Tab 4: Catalog & Update Radar ---- */
+.nhub-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--nhub-radius-md);
+  border: 1px solid var(--nhub-border);
+  background: var(--nhub-bg-panel);
+  font-size: 12px;
+}
+
+.nhub-banner--warn {
+  background: var(--nhub-brass-dim);
+  border-color: var(--nhub-brass-border);
+  color: var(--nhub-brass-bright);
+}
+
+.nhub-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 10px;
+}
+
+.nhub-catalog-card {
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--nhub-shadow-card);
+}
+
+.nhub-catalog-card--update {
+  border-color: var(--nhub-brass-border);
+  box-shadow: 0 0 0 1px var(--nhub-brass-dim) inset, var(--nhub-shadow-card);
+}
+
+.nhub-catalog-notes {
+  font-size: 11.5px;
+  color: var(--nhub-ink-secondary);
+  background: var(--nhub-bg-deep);
+  border: 1px solid var(--nhub-border-subtle);
+  border-radius: var(--nhub-radius-xs);
+  padding: 6px 8px;
+}
+
+.nhub-source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nhub-source-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--nhub-bg-deep);
+  border: 1px solid var(--nhub-border-subtle);
+  border-radius: var(--nhub-radius-sm);
+}
+
+/* ---- Empty State ---- */
+.nhub-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--nhub-ink-muted);
+  background: var(--nhub-bg-deep);
+  border: 1px dashed var(--nhub-border);
+  border-radius: var(--nhub-radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---- Floating Quick Launcher Popover (NYA Tactical Toolbox) ---- */
+.nyahr-hub-popover {
+  position: fixed;
+  z-index: 9500;
+  width: min(360px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - 28px));
+  display: flex;
+  flex-direction: column;
+  background: var(--nhub-bg-glass);
+  border: 1px solid var(--nhub-accent-border);
+  border-radius: var(--nhub-radius-md);
+  box-shadow: var(--nhub-shadow-float);
+  color: var(--nhub-ink);
+  color-scheme: dark;
+  font-family: var(--nhub-font-body);
+  font-size: 12.5px;
+  overflow: hidden;
+}
+
+.nhub-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  background: linear-gradient(90deg, var(--nhub-bg-void), var(--nhub-bg-deep));
+  border-bottom: 1px solid var(--nhub-border);
+}
+
+.nhub-pop-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--nhub-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+}
+
+.nhub-pop-search {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--nhub-border-subtle);
+  background: var(--nhub-bg-deep);
+}
+
+.nhub-pop-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nhub-pop-section-label {
+  font-family: var(--nhub-font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nhub-ink-muted);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nhub-pop-pinned-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.nhub-pop-pin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border);
+  border-top: 2px solid var(--nhub-tool-accent, var(--nhub-accent));
+  border-radius: var(--nhub-radius-sm);
+  color: var(--nhub-ink-bright);
+  cursor: pointer;
+  text-align: center;
+  font-size: 11px;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+.nhub-pop-pin-card:hover {
+  background: var(--nhub-bg-elevated);
+  border-color: var(--nhub-accent-border);
+}
+
+.nhub-pop-pin-card.is-active {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent);
+  color: var(--nhub-accent-bright);
+}
+
+.nhub-pop-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nhub-pop-tool-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: var(--nhub-radius-sm);
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border-subtle);
+  border-left: 2px solid var(--nhub-tool-accent, var(--nhub-accent));
+}
+
+.nhub-pop-tool-row:hover {
+  background: var(--nhub-bg-elevated);
+  border-color: var(--nhub-border);
+}
+
+.nhub-pop-tool-btn {
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--nhub-ink-bright);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+}
+
+.nhub-pop-tool-meta {
+  font-size: 10.5px;
+  color: var(--nhub-ink-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.nhub-pop-pin-toggle {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--nhub-radius-xs);
+  color: var(--nhub-ink-muted);
+  padding: 3px 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nhub-pop-pin-toggle:hover {
+  color: var(--nhub-brass-bright);
+  border-color: var(--nhub-brass-border);
+}
+
+.nhub-pop-pin-toggle.is-pinned {
+  color: var(--nhub-brass-bright);
+  background: var(--nhub-brass-dim);
+  border-color: var(--nhub-brass-border);
+}
+
+.nhub-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--nhub-bg-deep);
+  border-top: 1px solid var(--nhub-border);
+}
+
+/* ---- Profile Import / Export Modal Dialog ---- */
+.nyahr-hub-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: var(--nhub-backdrop-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.nyahr-hub-modal {
+  width: min(760px, 100%);
+  max-height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  background: var(--nhub-bg-chassis);
+  border: 1px solid var(--nhub-accent-border);
+  border-radius: var(--nhub-radius-md);
+  box-shadow: var(--nhub-shadow-float);
+  color: var(--nhub-ink);
+  color-scheme: dark;
+  font-family: var(--nhub-font-body);
+  overflow: hidden;
+}
+
+.nhub-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--nhub-bg-deep);
+  border-bottom: 1px solid var(--nhub-border);
+}
+
+.nhub-modal-title {
+  font-family: var(--nhub-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nhub-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nhub-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--nhub-bg-deep);
+  border-top: 1px solid var(--nhub-border);
+}
+
+.nhub-diff-old {
+  color: var(--nhub-crimson);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+
+.nhub-diff-new {
+  color: var(--nhub-emerald);
+  font-weight: 600;
+}
+
+/* ---- Foundry Settings Sidebar Quick Launch Button ---- */
+.nyahr-hub-sidebar-launch {
+  width: 100%;
+  margin: 0 0 8px 0;
+  padding: 0;
+}
+
+.nyahr-hub-sidebar-btn,
+.nyahr-hub-settings-launch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--nhub-radius-sm);
+  background: linear-gradient(90deg, var(--nhub-accent-dim), var(--nhub-bg-elevated));
+  border: 1px solid var(--nhub-accent-border);
+  color: var(--nhub-ink-bright);
+  font-family: var(--nhub-font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.nyahr-hub-sidebar-btn:hover,
+.nyahr-hub-settings-launch-btn:hover {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent);
+  color: var(--nhub-ink-bright);
+}
+
+/* ---- Subtle Scrollbars ---- */
+.nyahr-hub-shell,
+.nyahr-hub-shell *,
+.nyahr-hub-popover,
+.nyahr-hub-popover *,
+.nyahr-hub-modal,
+.nyahr-hub-modal * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nhub-border-strong) var(--nhub-bg-void);
+}
+
+.nyahr-hub-shell ::-webkit-scrollbar,
+.nyahr-hub-popover ::-webkit-scrollbar,
+.nyahr-hub-modal ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.nyahr-hub-shell ::-webkit-scrollbar-track,
+.nyahr-hub-popover ::-webkit-scrollbar-track,
+.nyahr-hub-modal ::-webkit-scrollbar-track {
+  background: var(--nhub-bg-void);
+}
+
+.nyahr-hub-shell ::-webkit-scrollbar-thumb,
+.nyahr-hub-popover ::-webkit-scrollbar-thumb,
+.nyahr-hub-modal ::-webkit-scrollbar-thumb {
+  background: var(--nhub-border-strong);
+  border-radius: 4px;
+}
+
+.nyahr-hub-shell ::-webkit-scrollbar-thumb:hover,
+.nyahr-hub-popover ::-webkit-scrollbar-thumb:hover,
+.nyahr-hub-modal ::-webkit-scrollbar-thumb:hover {
+  background: var(--nhub-accent-border);
+}
+
+/* ==========================================================================
+ * Light Mode
+ * Scoped strictly under body.nyahr-ui-active.nyahr-ui-accent-blue-archive
+ *
+ * Visual Invariants:
+ *   - Airy light surfaces (#f2f6fa chassis, #ffffff cards/inputs, #eaf4fb trays,
+ *     #e2f5ff hover, #c2d7e5 / #92b6cd borders).
+ *   - WCAG >= 4.5:1 ink hierarchy (#1d3552 / #2d4664 / #4c5866 / #5e7184) and
+ *     deep semantic text inks (#0b6fa8 / #8a5a00 / #0d7a4c / #b8252e / #2d4c72).
+ *     Never use #72daff or #ffd340 as text color on light surfaces.
+ *   - Clickable button fills strictly limited to BA 4-color palette:
+ *     Cyan (#72daff), Pale Blue (#eaf4ff), White (#ffffff), Yellow (#ffd340).
+ *     Navy (#2d4c72) reserved for text, borders, headers & active markers.
+ *   - Zero purple UI chrome; zero backdrop-filter; zero infinite animations.
+ * ========================================================================== */
+
+/* ==========================================================================
+ * Shared Grouped-Tab Settings Sub-Panel (.nyahr-gsp-app)
+ * Reusable across all NYAHR modules via nyahr-hub api.createSettingsPanelClass
+ * / api.openGroupedSettingsPanel. Zero backdrop-filter, zero infinite loops.
+ * ========================================================================== */
+
+.nyahr-gsp-app,
+.nyahr-gsp-root,
+.nyahr-gsp-shell {
+  --nhub-bg-void: var(--nyahr-theme-bg-void, #070b12);
+  --nhub-bg-deep: var(--nyahr-theme-bg-deep, #0b111c);
+  --nhub-bg-chassis: var(--nyahr-theme-bg-chassis, #0f1726);
+  --nhub-bg-panel: var(--nyahr-theme-bg-panel, #131e30);
+  --nhub-bg-elevated: var(--nyahr-theme-bg-elevated, #1a273d);
+  --nhub-bg-hover: var(--nyahr-theme-bg-hover, #21314d);
+  --nhub-bg-input: var(--nyahr-theme-bg-input, #090e17);
+  --nhub-border-subtle: var(--nyahr-theme-border-subtle, rgba(148, 163, 184, 0.14));
+  --nhub-border: var(--nyahr-theme-border, rgba(148, 163, 184, 0.24));
+  --nhub-border-strong: var(--nyahr-theme-border-strong, rgba(148, 163, 184, 0.40));
+  --nhub-ink-bright: var(--nyahr-theme-ink-bright, #f1f5f9);
+  --nhub-ink: var(--nyahr-theme-ink, #cbd5e1);
+  --nhub-ink-secondary: var(--nyahr-theme-ink-secondary, #94a3b8);
+  --nhub-ink-muted: var(--nyahr-theme-ink-muted, #64748b);
+  --nhub-accent: var(--nyahr-theme-accent, #38bdf8);
+  --nhub-accent-bright: var(--nyahr-theme-accent-bright, #7dd3fc);
+  --nhub-accent-dim: var(--nyahr-theme-accent-dim, rgba(56, 189, 248, 0.14));
+  --nhub-accent-border: var(--nyahr-theme-accent-border, rgba(56, 189, 248, 0.48));
+  --nhub-brass: var(--nyahr-theme-brass, #e0a43b);
+  --nhub-brass-dim: var(--nyahr-theme-brass-dim, rgba(224, 164, 59, 0.15));
+  --nhub-brass-border: var(--nyahr-theme-brass-border, rgba(224, 164, 59, 0.46));
+  --nhub-font-ui: var(--nyahr-theme-font-ui, "Bahnschrift", "Inter", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif);
+  --nhub-font-body: var(--nyahr-theme-font-body, "Inter", "Noto Sans SC", "Microsoft YaHei UI", system-ui, sans-serif);
+}
+
+.application.nyahr-gsp-app,
+.nyahr-gsp-app.application {
+  background: var(--nhub-bg-chassis);
+  border: 1px solid var(--nhub-border-strong);
+  border-radius: 8px;
+  color: var(--nhub-ink);
+  color-scheme: dark;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+
+.application.nyahr-gsp-app > .window-header {
+  background: linear-gradient(90deg, var(--nhub-bg-void) 0%, var(--nhub-bg-deep) 65%, var(--nhub-bg-panel) 100%);
+  border-bottom: 1px solid var(--nhub-border);
+  color: var(--nhub-ink-bright);
+  padding: 6px 12px;
+  min-height: 36px;
+}
+
+.application.nyahr-gsp-app > .window-header .window-title {
+  font-family: var(--nhub-font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+}
+
+.application.nyahr-gsp-app > .window-content {
+  padding: 0;
+  margin: 0;
+  background: var(--nhub-bg-chassis);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.nyahr-gsp-root,
+.nyahr-gsp-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--nhub-font-body);
+  color: var(--nhub-ink);
+}
+
+.nyahr-gsp-header {
+  padding: 10px 16px;
+  background: var(--nhub-bg-deep);
+  border-bottom: 1px solid var(--nhub-border-subtle);
+  flex-shrink: 0;
+}
+
+.nyahr-gsp-header__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+}
+
+.nyahr-gsp-header__sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--nhub-ink-secondary);
+}
+
+.nyahr-gsp-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.nyahr-gsp-shell--top .nyahr-gsp-main {
+  flex-direction: column;
+}
+
+.nyahr-gsp-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 196px;
+  flex-shrink: 0;
+  padding: 10px 8px;
+  background: var(--nhub-bg-deep);
+  border-right: 1px solid var(--nhub-border);
+  overflow-y: auto;
+}
+
+.nyahr-gsp-shell--top .nyahr-gsp-nav {
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: auto;
+  border-right: none;
+  border-bottom: 1px solid var(--nhub-border);
+  padding: 8px 12px;
+}
+
+.nyahr-gsp-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--nhub-ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.nyahr-gsp-shell--top .nyahr-gsp-tab {
+  width: auto;
+  padding: 6px 12px;
+}
+
+.nyahr-gsp-tab:hover {
+  background: var(--nhub-bg-hover);
+  color: var(--nhub-ink-bright);
+}
+
+.nyahr-gsp-tab.is-active {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-ink-bright);
+}
+
+.nyahr-gsp-tab.is-active i {
+  color: var(--nhub-accent-bright);
+}
+
+.nyahr-gsp-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  container-type: inline-size;
+  container-name: gsp-pane;
+}
+
+.nyahr-gsp-tab-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--nhub-ink-secondary);
+}
+
+.nyahr-gsp-section {
+  background: var(--nhub-bg-panel);
+  border: 1px solid var(--nhub-border-subtle);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nyahr-gsp-section__title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--nhub-ink-bright);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--nhub-border-subtle);
+}
+
+.nyahr-gsp-section__desc {
+  margin: -4px 0 2px;
+  font-size: 11.5px;
+  color: var(--nhub-ink-secondary);
+}
+
+.nyahr-gsp-grid {
+  display: grid;
+  gap: 8px 12px;
+}
+
+.nyahr-gsp-grid--cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nyahr-gsp-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container gsp-pane (max-width: 560px) {
+  .nyahr-gsp-grid--cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nyahr-gsp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  background: var(--nhub-bg-elevated);
+  border: 1px solid var(--nhub-border-subtle);
+  border-radius: 5px;
+  min-width: 0;
+}
+
+.nyahr-gsp-row--span-2 {
+  grid-column: 1 / -1;
+}
+
+.nyahr-gsp-row.is-locked {
+  opacity: 0.68;
+}
+
+.nyahr-gsp-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nyahr-gsp-row__label-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nyahr-gsp-row__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nhub-ink-bright);
+  line-height: 1.3;
+}
+
+.nyahr-gsp-row__hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--nhub-ink-secondary);
+}
+
+.nyahr-gsp-row__control {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.nyahr-gsp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  background: var(--nhub-brass-dim);
+  border: 1px solid var(--nhub-brass-border);
+  color: var(--nhub-brass);
+  flex-shrink: 0;
+}
+
+.nyahr-gsp-row-reset {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--nhub-ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nyahr-gsp-row-reset.is-modified {
+  color: var(--nhub-accent-bright);
+  border-color: var(--nhub-accent-border);
+  background: var(--nhub-accent-dim);
+}
+
+.nyahr-gsp-row-reset:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nyahr-gsp-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.nyahr-gsp-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.nyahr-gsp-switch__track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--nhub-bg-input);
+  border: 1px solid var(--nhub-border-strong);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.nyahr-gsp-switch__track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nhub-ink-secondary);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.nyahr-gsp-switch input:checked + .nyahr-gsp-switch__track {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+}
+
+.nyahr-gsp-switch input:checked + .nyahr-gsp-switch__track::after {
+  transform: translateX(16px);
+  background: var(--nhub-accent-bright);
+}
+
+.nyahr-gsp-switch__state {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--nhub-ink-secondary);
+}
+
+.nyahr-gsp-select,
+.nyahr-gsp-input {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--nhub-border);
+  border-radius: 4px;
+  background: var(--nhub-bg-input);
+  color: var(--nhub-ink-bright);
+  font-size: 12px;
+}
+
+.nyahr-gsp-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.nyahr-gsp-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--nhub-accent);
+}
+
+.nyahr-gsp-range-out {
+  min-width: 56px;
+  text-align: right;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--nhub-ink-bright);
+}
+
+.nyahr-gsp-extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nyahr-gsp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--nhub-bg-deep);
+  border-top: 1px solid var(--nhub-border);
+  flex-shrink: 0;
+}
+
+.nyahr-gsp-footer__note {
+  font-size: 11.5px;
+  color: var(--nhub-ink-secondary);
+}
+
+.nyahr-gsp-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nyahr-gsp-btn {
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--nhub-border);
+  background: var(--nhub-bg-elevated);
+  color: var(--nhub-ink-bright);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.nyahr-gsp-btn--ghost:hover {
+  background: var(--nhub-bg-hover);
+  border-color: var(--nhub-border-strong);
+}
+
+.nyahr-gsp-tab:focus-visible,
+.nyahr-gsp-btn:focus-visible,
+.nyahr-gsp-row-reset:focus-visible,
+.nyahr-gsp-switch input:focus-visible + .nyahr-gsp-switch__track {
+  outline: 2px solid var(--nhub-accent-bright);
+  outline-offset: 2px;
+}
+
+.nyahr-gsp-btn--primary {
+  background: var(--nhub-accent-dim);
+  border-color: var(--nhub-accent-border);
+  color: var(--nhub-ink-bright);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-app,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal-backdrop,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-launch,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-btn,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-settings-launch-btn {
+  --nhub-bg-void: #dcecf7;
+  --nhub-bg-deep: #eaf4fb;
+  --nhub-bg-chassis: #f2f6fa;
+  --nhub-bg-panel: #ffffff;
+  --nhub-bg-elevated: #f5fbfe;
+  --nhub-bg-hover: #e2f5ff;
+  --nhub-bg-input: #ffffff;
+  --nhub-bg-glass: rgba(255, 255, 255, 0.98);
+
+  --nhub-border-subtle: #d8e6f0;
+  --nhub-border: #c2d7e5;
+  --nhub-border-strong: #92b6cd;
+
+  --nhub-ink-bright: #1d3552;
+  --nhub-ink: #2d4664;
+  --nhub-ink-secondary: #4c5866;
+  --nhub-ink-muted: #5e7184;
+
+  --nhub-accent: #72daff;
+  --nhub-accent-bright: #0b6fa8;
+  --nhub-accent-dim: rgba(114, 218, 255, 0.24);
+  --nhub-accent-border: #6bbce0;
+  --nhub-accent-glow: rgba(114, 218, 255, 0.42);
+
+  --nhub-brass: #ffd340;
+  --nhub-brass-bright: #8a5a00;
+  --nhub-brass-dim: #fff6d6;
+  --nhub-brass-border: #d4a310;
+
+  --nhub-emerald: #0d7a4c;
+  --nhub-emerald-dim: #e7f7ef;
+  --nhub-emerald-border: #5bb58b;
+
+  --nhub-crimson: #b8252e;
+  --nhub-crimson-dim: #fdecee;
+  --nhub-crimson-border: #df8288;
+
+  /* Map violet slot to BA steel-blue so zero purple leaks into light mode */
+  --nhub-violet: #2d4c72;
+  --nhub-violet-dim: #e7f0fa;
+  --nhub-violet-border: #8aa7cc;
+
+  --nhub-muted-dim: #ebf2f7;
+  --nhub-muted-border: #b8ccd9;
+  --nhub-surface-hover-soft: #e2f5ff;
+  --nhub-backdrop-scrim: rgba(29, 53, 82, 0.42);
+  --nhub-on-solid: #1d3552;
+  --nhub-on-danger: #b8252e;
+
+  --nhub-radius-xs: 4px;
+  --nhub-radius-sm: 6px;
+  --nhub-radius-md: 10px;
+  --nhub-shadow-card: 0 3px 10px rgba(45, 76, 114, 0.09);
+  --nhub-shadow-float: 0 18px 46px rgba(23, 43, 64, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.78) inset;
+}
+
+/* ---- BA Window Chrome & Header ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-app.application {
+  background: #f2f6fa;
+  border-color: #92b6cd;
+  color: #2d4664;
+  color-scheme: light;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header {
+  position: relative;
+  background: linear-gradient(180deg, #f6fafd 0%, #eaf2f7 100%);
+  border-bottom: 2px solid #c2d7e5;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffd340;
+  pointer-events: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header .window-title {
+  color: #1d3552;
+  font-weight: 800;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header .header-control,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header button.header-control {
+  color: #2d4664;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header .header-control:hover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-header button.header-control:hover {
+  color: #0b6fa8;
+  background: transparent;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-hub-app > .window-content {
+  background: #f2f6fa;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell {
+  background:
+    radial-gradient(ellipse at top right, rgba(114, 218, 255, 0.22), transparent 50%),
+    #f2f6fa;
+  color: #2d4664;
+}
+
+/* ---- BA Brand Header, KPI Pills & Navigation Tabs ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-header {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7fc 100%);
+  border-bottom-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-brand-emblem {
+  background: linear-gradient(135deg, #d8f4ff 0%, #eaf4ff 100%);
+  border-color: #6bbce0;
+  color: #2d4c72;
+  box-shadow: 0 2px 8px rgba(45, 76, 114, 0.12);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-brand-title {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-brand-sub {
+  color: #5e7184;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill strong {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--accent {
+  background: #e5f7ff;
+  border-color: #7ccbe8;
+  color: #0b6fa8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--accent strong {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--emerald {
+  background: #e7f7ef;
+  border-color: #6cc29a;
+  color: #0d7a4c;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--emerald strong {
+  color: #095c39;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--brass {
+  background: #fff6d6;
+  border-color: #d9ac26;
+  color: #8a5a00;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--brass strong {
+  color: #6b4500;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--crimson {
+  background: #fdecee;
+  border-color: #e2878d;
+  color: #b8252e;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-kpi-pill--crimson strong {
+  color: #8f1b22;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-nav {
+  background: #eaf4fb;
+  border-bottom-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-btn {
+  color: #4c5866;
+  border-bottom-width: 3px;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-btn:hover {
+  background: #e2f5ff;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-btn.is-active {
+  background: #ffffff;
+  color: #1d3552;
+  border-bottom-color: #2d4c72;
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 #72daff;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-badge {
+  background: #eaf4fb;
+  border-color: #b7d2e4;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-btn.is-active .nhub-tab-badge {
+  background: #e5f7ff;
+  border-color: #7ccbe8;
+  color: #0b6fa8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-badge--warn {
+  background: #fff6d6;
+  border-color: #d9ac26;
+  color: #8a5a00;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-tab-badge--danger {
+  background: #fdecee;
+  border-color: #e2878d;
+  color: #b8252e;
+}
+
+/* ---- BA 4-Color Clickable Buttons (Cyan / Pale Blue / White / Yellow) ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn {
+  background: #eaf4ff;
+  border-color: #9ec8e0;
+  color: #1d3552;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(45, 76, 114, 0.10);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn:hover:not(:disabled) {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  box-shadow: 0 2px 6px rgba(45, 76, 114, 0.16);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--primary {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(45, 76, 114, 0.14);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--primary:hover:not(:disabled) {
+  background: #94e4ff;
+  border-color: #0b6fa8;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--brass,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--emerald {
+  background: #ffd340;
+  border-color: #d4a310;
+  color: #1d3552;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(45, 76, 114, 0.14);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--brass:hover:not(:disabled),
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--emerald:hover:not(:disabled) {
+  background: #ffe066;
+  border-color: #a67800;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--ghost {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--ghost:hover:not(:disabled) {
+  background: #eaf4ff;
+  border-color: #92b6cd;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--danger {
+  background: #ffffff;
+  border-color: #d97c82;
+  color: #b8252e;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn--danger:hover:not(:disabled) {
+  background: #eaf4ff;
+  border-color: #b8252e;
+  color: #b8252e;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-btn:disabled {
+  background: #e9f0f5;
+  border-color: #c8d8e4;
+  color: #5e7184;
+  opacity: 0.65;
+  box-shadow: none;
+}
+
+/* ---- BA Inputs, Selects, Textareas, Switches & Sliders ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell input.nhub-input,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell select.nhub-select,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell textarea.nhub-textarea,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover input.nhub-input,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal input.nhub-input,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal select.nhub-select,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal textarea.nhub-textarea {
+  background: #ffffff;
+  border-color: #9ec0d4;
+  color: #1d3552;
+  box-shadow: inset 0 1px 2px rgba(45, 76, 114, 0.05);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell input.nhub-input:focus,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell select.nhub-select:focus,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell textarea.nhub-textarea:focus,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover input.nhub-input:focus,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal input.nhub-input:focus,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal textarea.nhub-textarea:focus {
+  border-color: #2d4c72;
+  box-shadow: 0 0 0 2px rgba(114, 218, 255, 0.45);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-input::placeholder,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-textarea::placeholder {
+  color: #5e7184;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-select option,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-select optgroup {
+  background: #ffffff;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-search-wrap > .nhub-search-icon,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-search-clear {
+  color: #4c5866;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-search-clear:hover {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-switch {
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell .nhub-switch input[type="checkbox"],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-switch input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-switch-track {
+  background: #d3e4f0;
+  border-color: #92b6cd;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-switch-track::after {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(29, 53, 82, 0.30);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-switch input:checked + .nhub-switch-track {
+  background: #72daff;
+  border-color: #2caee3;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-switch input:checked + .nhub-switch-track::after {
+  background: #1d3552;
+  box-shadow: none;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-range-wrap input[type="range"] {
+  accent-color: #0b6fa8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-range-val {
+  color: #0b6fa8;
+  font-weight: 700;
+}
+
+/* ---- BA Badges (High-Contrast Deep Inks on Soft Light Surfaces, Zero Purple) ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge {
+  background: #eaf4fb;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--active,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--ok {
+  background: #e7f7ef;
+  border-color: #6cc29a;
+  color: #0d7a4c;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--inactive,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--muted {
+  background: #edf3f8;
+  border-color: #bfd1df;
+  color: #4c5866;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--warn,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--brass {
+  background: #fff6d6;
+  border-color: #d9ac26;
+  color: #8a5a00;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--error,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--danger {
+  background: #fdecee;
+  border-color: #e2878d;
+  color: #b8252e;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--accent,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--info {
+  background: #e5f7ff;
+  border-color: #7ccbe8;
+  color: #0b6fa8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-badge--violet {
+  background: #e7f0fa;
+  border-color: #8aa7cc;
+  color: #2d4c72;
+}
+
+/* ---- BA Toolbars, Filter Chips & Inline Forms ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-toolbar,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-bar {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  box-shadow: 0 2px 8px rgba(45, 76, 114, 0.06);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-inline-form {
+  background: #eaf4fb;
+  border-color: #7ccbe8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-chip {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-chip:hover {
+  background: #eaf4ff;
+  border-color: #92b6cd;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-chip.is-active {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-chip.is-active .nhub-chip-count {
+  color: #1d3552;
+  opacity: 1;
+}
+
+/* ---- BA Zero-Purple Guard for Dynamic Category / Module Inline Accent Vars ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#a855f7" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#a78bfa" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#c084fc" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#8b5cf6" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#9333ea" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#b967ff" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#7c3aed" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-dot[style*="#d946ef" i] {
+  --nhub-cat-accent: #466397 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#a855f7" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#a78bfa" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#c084fc" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#8b5cf6" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#9333ea" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#b967ff" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#7c3aed" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card[style*="#d946ef" i] {
+  --nhub-card-accent: #466397 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#a855f7" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#a78bfa" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#c084fc" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#8b5cf6" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#9333ea" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#b967ff" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#7c3aed" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-pin-card[style*="#d946ef" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#a855f7" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#a78bfa" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#c084fc" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#8b5cf6" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#9333ea" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#b967ff" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#7c3aed" i],
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-pop-tool-row[style*="#d946ef" i] {
+  --nhub-tool-accent: #466397 !important;
+}
+
+/* ---- BA Tab 1: Command Deck Module Cards ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-header {
+  border-bottom-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-group-title {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  box-shadow: 0 3px 10px rgba(45, 76, 114, 0.08);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card:hover {
+  background: #f5fbfe;
+  border-color: #92b6cd;
+  box-shadow: 0 5px 14px rgba(45, 76, 114, 0.13);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-card.is-inactive {
+  opacity: 0.78;
+  background: #f4f8fb;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-icon {
+  background: #eaf4ff;
+  border-color: #b4d4e8;
+  color: #2d4c72;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-shortname {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-fulltitle {
+  color: #4c5866;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-id-row {
+  color: #5e7184;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-dep-warn {
+  background: #fdecee;
+  border-color: #e2878d;
+  color: #b8252e;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-mod-actions {
+  border-top-color: #dce8f1;
+}
+
+/* ---- BA Tab 2: Quality Presets & Aggregated Settings Split Pane ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-label {
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-btn {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-btn:hover {
+  background: #eaf4ff;
+  border-color: #7ccbe8;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-btn.is-active[data-preset="ultra"] {
+  background: #ffd340;
+  border-color: #d4a310;
+  color: #1d3552;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-btn.is-active[data-preset="balanced"] {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-preset-btn.is-active[data-preset="eco"] {
+  background: #eaf4ff;
+  border-color: #0d7a4c;
+  color: #0d7a4c;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #0d7a4c;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-settings-sidebar {
+  background: #eaf4fb;
+  border-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-settings-nav-item {
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-settings-nav-item:hover {
+  background: #e2f5ff;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-settings-nav-item.is-active {
+  background: #ffffff;
+  border-color: #a9cbe0;
+  border-left: 3px solid #2d4c72;
+  color: #1d3552;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(45, 76, 114, 0.08);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-settings-main {
+  background: #ffffff;
+  border-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-settings-main-head {
+  border-bottom-color: #d8e6f0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-setting-row {
+  background: #f5fbfe;
+  border-color: #d8e6f0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-setting-row:hover {
+  background: #eaf4fb;
+  border-color: #9ec8e0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-setting-name {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-setting-hint {
+  color: #4c5866;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-setting-key {
+  color: #5e7184;
+}
+
+/* ---- BA Tab 3: Health Audit, Diagnostics Matrix & Conflicts ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-box {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  box-shadow: 0 2px 8px rgba(45, 76, 114, 0.06);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-label {
+  color: #4c5866;
+  font-weight: 600;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-value {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-value--ok {
+  color: #0d7a4c;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-value--warn {
+  color: #8a5a00;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-value--error {
+  color: #b8252e;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-stat-value--accent {
+  color: #0b6fa8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-panel {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  box-shadow: 0 2px 8px rgba(45, 76, 114, 0.06);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-panel-title {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-table-wrap {
+  background: #ffffff;
+  border-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-table th {
+  background: #eaf4fb;
+  color: #1d3552;
+  border-bottom-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-table td {
+  color: #2d4664;
+  border-bottom-color: #dde8f0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-table tbody tr:hover td {
+  background: #e2f5ff;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-conflict-card {
+  background: #f7fbfe;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-conflict-card--error {
+  border-left-color: #b8252e;
+  background: linear-gradient(90deg, #fdecee 0%, #ffffff 48%);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-conflict-card--warning {
+  border-left-color: #d4a310;
+  background: linear-gradient(90deg, #fff8de 0%, #ffffff 48%);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-conflict-card--info {
+  border-left-color: #2caee3;
+  background: linear-gradient(90deg, #e5f7ff 0%, #ffffff 48%);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-conflict-title {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-conflict-rec {
+  color: #4c5866;
+  border-top-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-md-preview {
+  background: #eaf4fb;
+  border-color: #c2d7e5;
+  color: #1d3552;
+}
+
+/* ---- BA Tab 4: Catalog, Update Radar & Source Manager ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-banner {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-banner--warn {
+  background: #fff8de;
+  border-color: #d9ac26;
+  color: #8a5a00;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-catalog-card {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  box-shadow: 0 3px 10px rgba(45, 76, 114, 0.08);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-catalog-card--update {
+  border-color: #d4a310;
+  box-shadow: 0 0 0 1px #ffd340 inset, 0 3px 10px rgba(45, 76, 114, 0.10);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-catalog-notes {
+  background: #eaf4fb;
+  border-color: #c2d7e5;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-source-row {
+  background: #f5fbfe;
+  border-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nhub-empty {
+  background: #eaf4fb;
+  border-color: #92b6cd;
+  color: #4c5866;
+}
+
+/* ---- BA Floating Quick Launcher Popover ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #7ccbe8;
+  color: #2d4664;
+  color-scheme: light;
+  box-shadow: 0 16px 40px rgba(23, 43, 64, 0.24);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-head {
+  background: linear-gradient(180deg, #f6fafd 0%, #eaf2f7 100%);
+  border-bottom: 2px solid #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-title {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-title > .nhub-icon {
+  color: #0b6fa8 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-search {
+  background: #f2f6fa;
+  border-bottom-color: #d8e6f0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-section-label {
+  color: #4c5866;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-card {
+  background: #ffffff;
+  border-color: #c2d7e5;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-card > span:first-child {
+  color: #2d4c72 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-card:hover {
+  background: #e2f5ff;
+  border-color: #7ccbe8;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-card.is-active {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-card.is-active > span:first-child {
+  color: #1d3552 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-tool-row {
+  background: #ffffff;
+  border-color: #d8e6f0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-tool-row:hover {
+  background: #e2f5ff;
+  border-color: #92b6cd;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-tool-btn {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-tool-btn > span:first-child {
+  color: #2d4c72 !important;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-tool-meta {
+  color: #5e7184;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-toggle {
+  color: #5e7184;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-toggle:hover {
+  background: #fff6d6;
+  border-color: #d9ac26;
+  color: #8a5a00;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-pin-toggle.is-pinned {
+  background: #ffd340;
+  border-color: #d4a310;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover .nhub-pop-foot {
+  background: #eaf4fb;
+  border-top-color: #c2d7e5;
+}
+
+/* ---- BA Profile Import / Export Modal Dialog ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal-backdrop {
+  background: rgba(29, 53, 82, 0.42);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal {
+  background: #f2f6fa;
+  border-color: #92b6cd;
+  color: #2d4664;
+  color-scheme: light;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-modal-head {
+  background: linear-gradient(180deg, #f6fafd 0%, #eaf2f7 100%);
+  border-bottom: 2px solid #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-modal-title {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-modal-title > .nhub-icon {
+  color: #0b6fa8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-modal-foot {
+  background: #eaf4fb;
+  border-top-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-diff-old {
+  color: #b8252e;
+  opacity: 1;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal .nhub-diff-new {
+  color: #0d7a4c;
+}
+
+/* ---- BA Settings Sidebar Quick Launch Button ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-launch .nyahr-hub-sidebar-btn,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-btn,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-settings-launch-btn {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(45, 76, 114, 0.16);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-launch .nyahr-hub-sidebar-btn:hover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-btn:hover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-settings-launch-btn:hover {
+  background: #ffd340;
+  border-color: #d4a310;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-sidebar-btn i,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-settings-launch-btn i {
+  color: #1d3552;
+}
+
+/* ---- BA Light Scrollbars ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell *,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover *,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal * {
+  scrollbar-color: #80cbe8 #e4eff5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell ::-webkit-scrollbar-track,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover ::-webkit-scrollbar-track,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal ::-webkit-scrollbar-track {
+  background: #e4eff5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell ::-webkit-scrollbar-thumb,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover ::-webkit-scrollbar-thumb,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal ::-webkit-scrollbar-thumb {
+  background: #80cbe8;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-shell ::-webkit-scrollbar-thumb:hover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-popover ::-webkit-scrollbar-thumb:hover,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-hub-modal ::-webkit-scrollbar-thumb:hover {
+  background: #48bceb;
+}
+
+/* ---- Light Theme Overrides (4 colors, 0 purple, 0 backdrop-filter) ---- */
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-app,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-root,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-shell {
+  --nhub-bg-void: #dcecf7;
+  --nhub-bg-deep: #eaf4ff;
+  --nhub-bg-chassis: #f2f6fa;
+  --nhub-bg-panel: #ffffff;
+  --nhub-bg-elevated: #f7fbff;
+  --nhub-bg-hover: #e2f5ff;
+  --nhub-bg-input: #ffffff;
+  --nhub-border-subtle: #d8e6f0;
+  --nhub-border: #c2d7e5;
+  --nhub-border-strong: #92b6cd;
+  --nhub-ink-bright: #1d3552;
+  --nhub-ink: #2d4664;
+  --nhub-ink-secondary: #4c5866;
+  --nhub-ink-muted: #5e7184;
+  --nhub-accent: #72daff;
+  --nhub-accent-bright: #0b6fa8;
+  --nhub-accent-dim: rgba(114, 218, 255, 0.24);
+  --nhub-accent-border: #6bbce0;
+  --nhub-brass: #8a5a00;
+  --nhub-brass-dim: #fff6d6;
+  --nhub-brass-border: #d4a310;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-gsp-app,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-app.application {
+  background: #f2f6fa;
+  border-color: #92b6cd;
+  color: #2d4664;
+  color-scheme: light;
+  box-shadow: 0 18px 46px rgba(23, 43, 64, 0.22);
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-gsp-app > .window-header {
+  background: linear-gradient(180deg, #f6fafd 0%, #eaf4ff 100%);
+  border-bottom: 2px solid #c2d7e5;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .application.nyahr-gsp-app > .window-header .window-title {
+  color: #1d3552;
+  font-weight: 800;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-nav,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-header,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-footer {
+  background: #eaf4ff;
+  border-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-tab {
+  background: #ffffff;
+  border-color: #d8e6f0;
+  color: #2d4664;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-tab:hover {
+  background: #e2f5ff;
+  border-color: #72daff;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-tab.is-active {
+  background: #72daff;
+  border-color: #2caee3;
+  color: #1d3552;
+  font-weight: 700;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-tab.is-active i {
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-section {
+  background: #ffffff;
+  border-color: #c2d7e5;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-row {
+  background: #f7fbff;
+  border-color: #d8e6f0;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-badge--world {
+  background: #ffd340;
+  border-color: #d4a310;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-switch input:checked + .nyahr-gsp-switch__track {
+  background: #72daff;
+  border-color: #2caee3;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-switch input:checked + .nyahr-gsp-switch__track::after {
+  background: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-btn--ghost {
+  background: #eaf4ff;
+  border-color: #92b6cd;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-btn--ghost:hover {
+  background: #ffffff;
+  border-color: #2caee3;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-btn--primary {
+  background: #ffd340;
+  border-color: #d4a310;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-select,
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-input {
+  background: #ffffff;
+  border-color: #b8d2e2;
+  color: #1d3552;
+}
+
+body.nyahr-ui-active.nyahr-ui-accent-blue-archive .nyahr-gsp-row-reset.is-modified {
+  background: #eaf4ff;
+  border-color: #6bbce0;
+  color: #0b6fa8;
+}
+
+/* ---- Reduced Motion Accessibility ---- */
+@media (prefers-reduced-motion: reduce) {
+  .nyahr-hub-shell,
+  .nyahr-hub-shell *,
+  .nyahr-hub-shell *::before,
+  .nyahr-hub-shell *::after,
+  .nyahr-hub-popover,
+  .nyahr-hub-popover *,
+  .nyahr-hub-modal,
+  .nyahr-hub-modal *,
+  .nyahr-hub-sidebar-btn,
+  .nyahr-hub-settings-launch-btn,
+  .nyahr-gsp-app,
+  .nyahr-gsp-app *,
+  .nyahr-gsp-app *::before,
+  .nyahr-gsp-app *::after,
+  .nyahr-gsp-shell,
+  .nyahr-gsp-shell *,
+  .nyahr-gsp-shell *::before,
+  .nyahr-gsp-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
